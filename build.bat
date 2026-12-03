@@ -1,1 +1,1 @@
-"C:\Program Files\LLVM\bin\clang.exe" -g -gcodeview -O0 -std=c99 -Wall -Wextra -Wno-missing-braces main.c day01.c -o aoc26.exe -fuse-ld=lld
+"C:\Program Files\LLVM\bin\clang.exe" -g -gcodeview -O0 -std=c99 -Wall -Wextra -Wno-missing-braces main.c solutions\*.c -o aoc26.exe -fuse-ld=lld

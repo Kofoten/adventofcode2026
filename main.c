@@ -78,13 +78,17 @@ static char *read_stdin_all(size_t *out_len)
 
 void solve_day01_part1(const char *input, size_t len);
 void solve_day01_part2(const char *input, size_t len);
+void solve_day02_part1(const char *input, size_t len);
+void solve_day02_part2(const char *input, size_t len);
+void solve_day03_part1(const char *input, size_t len);
+void solve_day03_part2(const char *input, size_t len, int verbose);
 
 int main(int argc, char *argv[])
 {
-    if (argc != 3)
+    if (argc < 3)
     {
         const char *appname = (argc > 0 && argv[0] != NULL) ? argv[0] : "program";
-        fprintf(stderr, "%s requires exactly 2 arguments: %s <day> <part>\n", appname, appname);
+        fprintf(stderr, "%s requires 2 arguments: %s <day> <part>\n", appname, appname);
         return 1;
     }
 
@@ -102,6 +106,15 @@ int main(int argc, char *argv[])
         return 1;
     }
 
+    int verbose = 0;
+    for (int i = 3; i < argc; i++)
+    {
+        if (argv[i] != NULL && (strcmp(argv[i], "-v") == 0 || strcmp(argv[i], "--verbose") == 0))
+        {
+            verbose = 1;
+        }
+    }
+
     size_t input_len = 0;
     char *input = read_stdin_all(&input_len);
     if (input == NULL)
@@ -110,7 +123,10 @@ int main(int argc, char *argv[])
         return 42;
     }
 
-    printf("Read %zu bytes\n", input_len);
+    if (verbose)
+    {
+        printf("Read %zu bytes\n", input_len);
+    }
 
     int key = day * 10 + part;
 
@@ -121,6 +137,18 @@ int main(int argc, char *argv[])
         break;
     case 12:
         solve_day01_part2(input, input_len);
+        break;
+    case 21:
+        solve_day02_part1(input, input_len);
+        break;
+    case 22:
+        solve_day02_part2(input, input_len);
+        break;
+    case 31:
+        solve_day03_part1(input, input_len);
+        break;
+    case 32:
+        solve_day03_part2(input, input_len, verbose);
         break;
     default:
         fprintf(stderr, "No solution for day %d, part %d\n", day, part);
