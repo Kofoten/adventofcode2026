@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <limits.h>
 
 void solve_day01_part1(const char *input, size_t len)
 {
