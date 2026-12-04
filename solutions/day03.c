@@ -143,5 +143,7 @@ void solve_day03_part2(const char *input, size_t len, int verbose)
         }
     }
 
+    free(trees);
+
     printf("%d\n", square_count);
 }
