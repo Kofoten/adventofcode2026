@@ -84,6 +84,8 @@ void solve_day03_part1(const char *input, size_t len);
 void solve_day03_part2(const char *input, size_t len, int verbose);
 void solve_day04_part1(const char *input, size_t len);
 void solve_day04_part2(const char *input, size_t len);
+void solve_day05_part1(const char *input, size_t len, int verbose);
+void solve_day05_part2(const char *input, size_t len);
 
 int main(int argc, char *argv[])
 {
@@ -157,6 +159,12 @@ int main(int argc, char *argv[])
         break;
     case 42:
         solve_day04_part2(input, input_len);
+        break;
+    case 51:
+        solve_day05_part1(input, input_len, verbose);
+        break;
+    case 52:
+        solve_day05_part2(input, input_len);
         break;
     default:
         fprintf(stderr, "No solution for day %d, part %d\n", day, part);
