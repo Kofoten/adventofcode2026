@@ -173,7 +173,7 @@ void solve_day05_part1(const char *input, size_t len, int verbose)
         printf("Distinct results: %d\n", d_count);
     }
 
-    printf("%d", val);
+    printf("%d\n", val);
 }
 
 void solve_day05_part2(const char *input, size_t len)

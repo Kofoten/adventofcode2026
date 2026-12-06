@@ -58,7 +58,7 @@ void solve_day01_part1(const char *input, size_t len)
         }
     }
 
-    printf("%d", top_indicies[0] * top_indicies[1] * top_indicies[2]);
+    printf("%d\n", top_indicies[0] * top_indicies[1] * top_indicies[2]);
     free(top_indicies);
     free(top_counts);
     free(counts);
@@ -101,7 +101,7 @@ void solve_day01_part2(const char *input, size_t len)
         }
     }
 
-    printf("%d", top_indicies[0] * top_indicies[1] * top_indicies[2]);
+    printf("%d\n", top_indicies[0] * top_indicies[1] * top_indicies[2]);
     free(top_indicies);
     free(top_counts);
     free(counts);
