@@ -5,12 +5,18 @@
             "name": "Debug aoc26",
             "type": "lldb",
             "request": "launch",
+            "program": "${workspaceFolder}/bin/linux/aoc26",
             "cwd": "${workspaceFolder}",
-            "args": [],
+            "args": [
+                "7",
+                "1"
+            ],
+            "stdio": [
+                "${workspaceFolder}/input/day07.txt",
+                null,
+                null
+            ],
             "preLaunchTask": "build",
-            "linux": {
-                "program": "${workspaceFolder}/bin/linux/aoc26"
-            },
             "windows": {
                 "program": "${workspaceFolder}/bin/windows/aoc26.exe"
             }
