@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug aoc26",
+            "type": "lldb",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "args": [],
+            "preLaunchTask": "build",
+            "linux": {
+                "program": "${workspaceFolder}/bin/linux/aoc26"
+            },
+            "windows": {
+                "program": "${workspaceFolder}/bin/windows/aoc26.exe"
+            }
+        }
+    ]
+}

@@ -6,14 +6,15 @@ TARGET_NAME := aoc26
 ifeq ($(OS),Windows_NT)
     EXE     := .exe
     OS_NAME := windows
-    CFLAGS   := $(CFLAGS_BASE) -gcodeview
+    CFLAGS  := $(CFLAGS_BASE) -gcodeview
     MKDIR    = if not exist "$(subst /,\,$1)" mkdir "$(subst /,\,$1)"
     RM       = rmdir /S /Q "$(subst /,\,$1)" 2>nul || exit 0
     RUN_CMD  = $(subst /,\,./$(TARGET))
+    LDFLAGS += -Wl,/debug
 else
     EXE     :=
     OS_NAME := linux
-    CFLAGS   := $(CFLAGS_BASE)
+    CFLAGS  := $(CFLAGS_BASE)
     MKDIR    = mkdir -p "$1"
     RM       = rm -rf "$1"
     RUN_CMD  = ./$(TARGET)
