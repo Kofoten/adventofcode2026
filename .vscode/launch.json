@@ -8,11 +8,12 @@
             "program": "${workspaceFolder}/bin/linux/aoc26",
             "cwd": "${workspaceFolder}",
             "args": [
-                "8",
-                "2"
+                "9",
+                "1",
+                "-v"
             ],
             "stdio": [
-                "${workspaceFolder}/input/day08.txt",
+                "${workspaceFolder}/input/day09.txt",
                 null,
                 null
             ],
