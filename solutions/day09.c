@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdint.h>
 
-void solve_day09_part1(char *input, size_t len, int verbose)
+static size_t get_line_len(const char *input, size_t len)
 {
     size_t line_len = 0;
     for (; line_len < len; line_len++)
@@ -13,6 +13,16 @@ void solve_day09_part1(char *input, size_t len, int verbose)
         }
     }
 
+    return line_len;
+}
+
+/*
+ * Multipass is a nicer word for brute force. This function loops until it can
+ * no longer determine any new pipe shapes. It then exits and the found pipe shapes
+ * have now replaced its corresponding dot in input.
+ */
+static void multipass_fill_obvious(char *input, size_t len, size_t line_len, int verbose)
+{
     *input = 'F';
     *(input + line_len - 1) = '7';
     *(input + len - 1) = 'J';
@@ -181,7 +191,10 @@ void solve_day09_part1(char *input, size_t len, int verbose)
     {
         printf("Computed over %zu passes.\n", pass_count);
     }
+}
 
+static size_t calculate_print_time(const char *input, size_t len, size_t line_len)
+{
     size_t time = 0;
     for (size_t i = 0; i < len; i++)
     {
@@ -215,10 +228,54 @@ void solve_day09_part1(char *input, size_t len, int verbose)
         }
     }
 
+    return time;
+}
+
+void solve_day09_part1(char *input, size_t len, int verbose)
+{
+    const size_t line_len = get_line_len(input, len);
+    multipass_fill_obvious(input, len, line_len, verbose);
+    const size_t time = calculate_print_time(input, len, line_len);
+
     printf("%zu\n", time);
+}
+
+static uint8_t validate(const char *input, size_t len, size_t line_len)
+{
+    uint8_t *visited = calloc(len, sizeof(uint8_t));
+    for (size_t i = 0; i < len; i++)
+    {
+        if (input[i] == '#')
+        {
+            visited[i] = 1;
+        }
+    }
+
+    size_t prev = 0;
+    size_t index = 1;
+    while (index != 0)
+    {
+        size_t line_num = index / (line_len + 1);
+        }
+
+    free(visited);
 }
 
 void solve_day09_part2(char *input, size_t len, int verbose)
 {
-    solve_day09_part1(input, len, verbose);
+    const size_t line_len = get_line_len(input, len);
+    multipass_fill_obvious(input, len, line_len, verbose);
+
+    for (size_t i = 0; i < len; i++)
+    {
+        const char c = input[i];
+        if (c == '.')
+        {
+            // TODO: Amazing compute.
+        }
+    }
+
+    const size_t time = calculate_print_time(input, len, line_len);
+
+    printf("%zu\n", time);
 }
